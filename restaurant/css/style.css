@@ -1,0 +1,51 @@
+:root { --olive: #44502a; --creme: #fbf6ea; --harissa: #b3261e; --texte: #2a2418; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Georgia, serif; background: var(--creme); color: var(--texte); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.2; }
+section { padding: 3rem 1rem; max-width: 64rem; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--harissa); outline-offset: 2px; }
+
+/* En-tête + navigation (mobile d'abord) */
+.entete { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--olive); color: #fff; }
+.logo { font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+#burger { font-size: 1.6rem; background: none; border: 0; color: #fff; cursor: pointer; }
+#menu { display: none; width: 100%; }
+#menu.ouvert { display: block; }
+#menu ul { list-style: none; margin: 0; padding: 0; }
+#menu a { display: block; padding: 0.7rem 0; color: #fff; text-decoration: none; }
+#menu a:hover { text-decoration: underline; }
+
+.hero { text-align: center; padding: 5rem 1rem; }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+.bouton { display: inline-block; padding: 0.7rem 1.4rem; border: 0; border-radius: 0.3rem; background: var(--harissa); color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+
+/* Cartes de plats en Grid */
+.grille-plats { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; }
+.plat { background: #fff; border-radius: 0.5rem; overflow: hidden; padding-bottom: 1rem; transition: transform 0.25s, box-shadow 0.25s; }
+.plat:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); }
+.plat img { width: 100%; height: auto; display: block; }
+.plat h3, .plat p { margin: 0.5rem 1rem; }
+.prix { font-weight: 700; color: var(--harissa); }
+
+/* Formulaire */
+form { max-width: 26rem; }
+label { display: block; margin-top: 1rem; font-weight: 700; }
+input { width: 100%; padding: 0.6rem; font: inherit; border: 1px solid #9a8f74; border-radius: 0.3rem; }
+input.invalide { border-color: var(--harissa); }
+.erreur { color: #b00020; margin: 0.25rem 0 0; min-height: 1.2rem; font-size: 0.9rem; }
+#confirmation { color: var(--olive); font-weight: 700; }
+
+footer { background: var(--texte); color: #fff; text-align: center; padding: 1.5rem 1rem; }
+
+/* Grand écran : barre horizontale */
+@media (min-width: 768px) {
+  #burger { display: none; }
+  #menu { display: block; width: auto; }
+  #menu ul { display: flex; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .plat { transition: none; }
+}

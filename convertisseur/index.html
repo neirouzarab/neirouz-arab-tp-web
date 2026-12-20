@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Convertisseur d'unités</h1>
+    <form id="formulaire" novalidate>
+      <label for="categorie">Catégorie</label>
+      <select id="categorie"></select>
+
+      <label for="valeur">Valeur à convertir</label>
+      <input type="text" id="valeur" inputmode="decimal" autocomplete="off">
+
+      <div class="unites">
+        <div>
+          <label for="depart">De</label>
+          <select id="depart"></select>
+        </div>
+        <button type="button" id="inverser" aria-label="Inverser les unités">⇄</button>
+        <div>
+          <label for="arrivee">Vers</label>
+          <select id="arrivee"></select>
+        </div>
+      </div>
+    </form>
+
+    <p id="erreur" role="alert"></p>
+    <p id="resultat" aria-live="polite">Entrez une valeur.</p>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dar Zitouna – Restaurant tunisien</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="#accueil" class="logo">Dar Zitouna</a>
+    <button type="button" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#reservation">Réservation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <h1>La cuisine de la maison, au cœur de Tunis</h1>
+      <p>Recettes de famille, huile d'olive du Cap Bon et harissa pilée à la main.</p>
+      <a class="bouton" href="#reservation">Réserver une table</a>
+    </section>
+
+    <section id="carte">
+      <h2>La carte</h2>
+      <div class="grille-plats">
+        <article class="plat">
+          <img src="images/couscous.jpg" alt="Couscous à l'agneau servi dans un plat décoré, avec légumes et pois chiches" width="640" height="480">
+          <h3>Couscous à l'agneau</h3>
+          <p>Semoule fine, légumes de saison, pois chiches.</p>
+          <p class="prix">22 TND</p>
+        </article>
+        <article class="plat">
+          <img src="images/brik.jpg" alt="Brik doré servi avec une tranche de citron et du persil" width="640" height="480">
+          <h3>Brik croustillant</h3>
+          <p>Feuille dorée, farce maison, citron et persil frais.</p>
+          <p class="prix">8 TND</p>
+        </article>
+        <article class="plat">
+          <img src="images/ojja.jpg" alt="Poêle d'ojja aux merguez, boulettes et œufs" width="640" height="480">
+          <h3>Ojja merguez</h3>
+          <p>Tomates épicées, œufs pochés, merguez maison.</p>
+          <p class="prix">16 TND</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p>Dar Zitouna est né en 2015 dans une ancienne maison de la médina. Nous cuisinons avec des producteurs tunisiens et servons ce que nous mangeons chez nous. (Restaurant imaginaire créé pour ce TP.)</p>
+    </section>
+
+    <section id="reservation">
+      <h2>Réservation</h2>
+      <form id="form-resa" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" autocomplete="name">
+        <p class="erreur" id="err-nom" role="alert"></p>
+
+        <label for="date">Date</label>
+        <input type="date" id="date">
+        <p class="erreur" id="err-date" role="alert"></p>
+
+        <label for="personnes">Nombre de personnes (1 à 12)</label>
+        <input type="number" id="personnes" min="1" max="12">
+        <p class="erreur" id="err-personnes" role="alert"></p>
+
+        <button type="submit" class="bouton">Réserver</button>
+        <p id="confirmation" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Horaires :</strong> mardi–dimanche, 12h–15h et 19h–23h. Fermé le lundi.</p>
+    <p><strong>Adresse :</strong> 12 rue de la Médina, Tunis · <a href="tel:+21671000000">+216 71 000 000</a></p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* Couleurs en variables : le mode sombre ne change que ces valeurs */
+:root { --fond: #f5f7fa; --carte: #fff; --texte: #1c2733; --accent: #2d4a6b; --bord: #c9d3de; }
+:root[data-theme="sombre"] { --fond: #141a22; --carte: #1e2733; --texte: #e8edf3; --accent: #8fb7e6; --bord: #34414f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; font-family: "Segoe UI", sans-serif; background: var(--fond); color: var(--texte); line-height: 1.6; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #f2b134; outline-offset: 2px; }
+section { max-width: 52rem; margin: 0 auto; padding: 2.5rem 1rem; }
+
+.entete { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 1rem; background: var(--carte); border-bottom: 1px solid var(--bord); }
+.entete ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.entete a { text-decoration: none; font-weight: 600; }
+#theme { font-size: 1.2rem; background: none; border: 1px solid var(--bord); border-radius: 0.4rem; cursor: pointer; }
+
+.presentation { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.presentation img { border-radius: 50%; object-fit: cover; }
+.presentation div { flex: 1 1 18rem; }
+
+article { background: var(--carte); border: 1px solid var(--bord); border-radius: 0.5rem; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.grille article { margin: 0; }
+
+.competences { list-style: none; padding: 0; }
+.competences li { margin-bottom: 1rem; }
+.barre { height: 0.8rem; background: var(--bord); border-radius: 1rem; overflow: hidden; }
+.niveau { height: 100%; width: 0; background: var(--accent); transition: width 1s ease-out; }
+
+form { max-width: 30rem; }
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input, textarea { width: 100%; padding: 0.6rem; font: inherit; color: inherit; background: var(--carte); border: 1px solid var(--bord); border-radius: 0.4rem; }
+input.invalide, textarea.invalide { border-color: #d93025; }
+.erreur { color: #d93025; margin: 0.25rem 0 0; min-height: 1.2rem; font-size: 0.9rem; }
+form button { margin-top: 0.75rem; padding: 0.6rem 1.2rem; font: inherit; border: 0; border-radius: 0.4rem; background: var(--accent); color: var(--fond); cursor: pointer; }
+
+footer { text-align: center; padding: 1.5rem 1rem; border-top: 1px solid var(--bord); }
+#haut { position: fixed; right: 1rem; bottom: 1rem; width: 2.8rem; height: 2.8rem; font-size: 1.3rem; border: 0; border-radius: 50%; background: var(--accent); color: var(--fond); cursor: pointer; }
+#haut[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .niveau { transition: none; } }
